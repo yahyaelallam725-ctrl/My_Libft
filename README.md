@@ -16,7 +16,7 @@ This project is my very first C library, a rite of passage at 42 School. It's a 
 
 ---
 
-## 📚 What's Inside?
+##What's Inside?
 
 This library is divided into three parts, just like the subject demands:
 
@@ -73,7 +73,7 @@ Here, I built a complete set of tools to create and manage chained lists.
 
 ---
 
-## 🧠 Core Concepts I Mastered
+## The main concepts i mastered
 
 This project wasn't just about coding functions. It was a deep dive into the *why* of C. Here are the biggest lessons I learned.
 
@@ -81,9 +81,8 @@ This project wasn't just about coding functions. It was a deep dive into the *wh
 
 This project is where you truly face memory for the first time.
 
-#### 💡 My Big "Aha!" Moment: Understanding the difference between `ft_memcpy` and `ft_memmove`
+#### My Big Moment of realisation: Understanding the difference between `ft_memcpy` and `ft_memmove`
 
-```
 Memory Layout Example:
 
 ft_memcpy - Fast but undefined with overlap:
@@ -107,7 +106,7 @@ ft_memmove - Safe with overlap detection:
 | **`ft_calloc` overflow check** | `if (nmemb > SIZE_MAX / size)` prevents integer overflow attacks |
 | **`dest > src` check** | Determines copy direction to prevent data corruption in `ft_memmove` |
 
-#### 🎯 Reflection Point
+#### Reflection Point
 
 **My biggest challenge in the memory functions was...**
 > *Example: handling the `(unsigned char *)` casts correctly to avoid pointer arithmetic issues.*
@@ -121,7 +120,7 @@ ft_memmove - Safe with overlap detection:
 
 I learned that a "string" in C is just a `char*` with a `\0` at the end, and that concept is both simple and incredibly dangerous.
 
-#### 💡 My Big "Aha!" Moment: Why `ft_strlcpy` and `ft_strlcat` are safer
+#### My second Big Moment of realisation: Why `ft_strlcpy` and `ft_strlcat` are safer
 
 ```
 String Safety Comparison:
@@ -134,7 +133,7 @@ Why? They take the full buffer size as an argument,
 guaranteeing NUL-termination and preventing buffer overflows.
 ```
 
-#### 🎯 Reflection Point
+#### Reflection Point
 
 **My `ft_split` function wasn't just about finding a delimiter. It was a masterclass in...**
 > *Example: complex memory management. I had to allocate the main array `char**`, then allocate each individual string `char*`. The most critical part was the error handling: if any single allocation failed, my `ft_memfree` helper had to go back and free everything I had already allocated to prevent a massive memory leak.*
@@ -145,7 +144,7 @@ guaranteeing NUL-termination and preventing buffer overflows.
 
 Part 2 and the Bonus introduced me to one of C's most powerful (and weirdest) features: function pointers.
 
-#### 💡 My Big "Aha!" Moment: The `ft_striteri` vs. `ft_strmapi` challenge
+#### My third Big Moment of realisation: The `ft_striteri` vs. `ft_strmapi` challenge
 
 ```c
 // ft_striteri - Modifies in-place
@@ -167,7 +166,7 @@ char *ft_strmapi(char const *s, char (*f)(unsigned int, char));
 | `ft_strmapi` | `char (*f)(unsigned int, char)` | Creates new string, original stays const |
 | `ft_lstmap` | `void *(*f)(...), void (*del)(...)` | Two pointers: one to transform, one to clean up on failure |
 
-#### 🎯 Reflection Point
+#### Reflection Point
 
 **The bonus `ft_lstmap` function took this to another level. It needed two function pointers, `f` and `del`, because...**
 > *Example: `f` was needed to create the new content for each new list node, but if an allocation failed mid-way, I needed the `del` function to properly free the content of all the nodes I had already created for the new list. It was the ultimate test of leak-proof design.*
@@ -178,7 +177,7 @@ char *ft_strmapi(char const *s, char (*f)(unsigned int, char));
 
 This wasn't just a collection of `.c` files. It's a library.
 
-#### 💡 My Big "Aha!" Moment: Understanding the Makefile
+####  My fourth Big Moment of realisation: Understanding the Makefile
 
 ```
 Makefile Compilation Flow:
@@ -209,7 +208,7 @@ Makefile Compilation Flow:
 
 ---
 
-## 🛠️ How to Use
+## How to Use
 
 ### Step 1: Clone the repository
 
@@ -305,7 +304,7 @@ Result: ZERO memory leaks!
 
 ---
 
-## 📖 What I Learned
+## What I Learned
 
 - **Memory is treacherous**: Understanding pointers, allocation, and deallocation is critical
 - **Security matters**: Overflow checks and proper bounds checking prevent vulnerabilities
@@ -314,13 +313,6 @@ Result: ZERO memory leaks!
 - **Build systems matter**: A proper Makefile makes your code a real, usable library
 
 ---
-
-## 🎓 42 School
-
-This project is part of the 42 School curriculum. The code adheres to the 42 Norm (version 4.0), which enforces strict coding standards.
-
----
-
 <div align="center">
 
 **Built with dedication to understanding the fundamentals of C**
