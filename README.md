@@ -55,24 +55,6 @@ These functions are not in the standard libc but are incredibly useful. This is 
 | `ft_striteri` | |
 
 </div>
-
-### Bonus: The Linked List Challenge (The "Next Level")
-
-Here, I built a complete set of tools to create and manage chained lists.
-
-<div align="center">
-
-| Creation & Addition | Traversal & Deletion | Advanced Operations |
-|:---:|:---:|:---:|
-| `ft_lstnew` | `ft_lstsize` | `ft_lstiter` |
-| `ft_lstadd_front` | `ft_lstlast` | `ft_lstmap` |
-| `ft_lstadd_back` | `ft_lstdelone` | |
-| | `ft_lstclear` | |
-
-</div>
-
----
-
 ## The main concepts i mastered
 
 This project wasn't just about coding functions. It was a deep dive into the *why* of C. Here are the biggest lessons I learned.
